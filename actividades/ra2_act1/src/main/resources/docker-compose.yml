@@ -1,0 +1,21 @@
+name: aadtex
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: aadtex_postgres
+    environment:
+      POSTGRES_DB: aadtex_db
+      POSTGRES_USER: aadtex_user
+      POSTGRES_PASSWORD: aadtex_pass
+    ports:
+      - "127.0.0.1:${AADTEX_DB_PORT:-5432}:5432"
+    volumes:
+      - aadtex_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aadtex_user -d aadtex_db"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  aadtex_data:

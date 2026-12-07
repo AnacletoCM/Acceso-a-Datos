@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: aadtex
+  main:
+    web-application-type: none
+  sql:
+    init:
+      mode: never
+  datasource:
+    url: ${AADTEX_DB_URL:jdbc:postgresql://localhost:5432/aadtex_db}
+    username: ${AADTEX_DB_USER:aadtex_user}
+    password: ${AADTEX_DB_PASSWORD:aadtex_pass}
+    driver-class-name: org.postgresql.Driver
