@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: aadtex-act2
+  main:
+    web-application-type: none
+  datasource:
+    url: ${AADTEX_DB_URL:jdbc:postgresql://localhost:5432/aadtex_db}
+    username: ${AADTEX_DB_USER:postgres}
+    password: ${AADTEX_DB_PASSWORD:1234}
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      # Se ejecuta el script completo para respetar los ; de la función.
+      separator: "^^^ END OF SCRIPT ^^^"
